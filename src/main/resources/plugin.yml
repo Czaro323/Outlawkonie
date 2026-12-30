@@ -1,0 +1,13 @@
+name: OutlawHorses
+version: '2.0.0'
+main: pl.outlawrp.horses.OutlawHorses
+api-version: '1.21'
+softdepend: [Vault, PlaceholderAPI, Citizens, FancyNpcs, OutlawSheriff]
+commands:
+  stajnia: { description: Administracja stajni }
+  kon: { description: Menu stajennego lub pasera (NPC) }
+  konie: { description: Twoje konie }
+  umiejetnosci: { description: Poziomy umiejetnosci }
+permissions:
+  outlawhorses.admin: { default: op }
+  outlawhorses.sheriff: { default: false }

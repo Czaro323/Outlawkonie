@@ -1,0 +1,102 @@
+breeds:        # speed 0.15-0.34, jump 0.5-1.0, stamina = sekundy galopu
+  mustang:   { name: "Mustang",        rarity: "Pospolity", price: 800,  speed: 0.22, jump: 0.65, stamina: 30, theft-level: 1, color: CHESTNUT,   model_id: "" }
+  quarter:   { name: "Quarter Horse",  rarity: "Pospolity", price: 1500, speed: 0.25, jump: 0.70, stamina: 35, theft-level: 2, color: BROWN,      model_id: "" }
+  appaloosa: { name: "Appaloosa",      rarity: "Rzadki",    price: 2800, speed: 0.27, jump: 0.75, stamina: 45, theft-level: 4, color: WHITE,      model_id: "" }
+  friesian:  { name: "Fryzyjski",      rarity: "Epicki",    price: 5000, speed: 0.29, jump: 0.80, stamina: 55, theft-level: 6, color: BLACK,      model_id: "" }
+  arabian:   { name: "Czysta Krew",    rarity: "Legendarny",price: 9000, speed: 0.33, jump: 0.85, stamina: 60, theft-level: 9, color: GRAY,       model_id: "" }
+saddles:       # stamina = bonus w sekundach, slots = miejsce w jukach (9-54)
+  classic: { name: "Siodło klasyczne",  price: 150, stamina: 0,  slots: 9 }
+  bags:    { name: "Siodło z jukami",   price: 350, stamina: -5, slots: 36 }
+  sheriff: { name: "Siodło szeryfa",    price: 900, stamina: 8,  slots: 18 }
+  indian:  { name: "Siodło indiańskie", price: 600, stamina: 10, slots: 9 }
+  double:  { name: "Siodło dla dwojga", price: 1200, stamina: -8, slots: 9, double: true }
+blankets:      # derka / juki na grzbiecie
+  none:   { name: "Bez derki",       price: 0 }
+  indian: { name: "Derka indiańska", price: 250 }
+  packs:  { name: "Juki podróżne",   price: 300 }
+manes:         # grzywa i ogon
+  natural: { name: "Naturalna", price: 0 }
+  black:   { name: "Czarna",    price: 100 }
+  blond:   { name: "Blond",     price: 150 }
+  red:     { name: "Ruda",      price: 150 }
+prices:
+  recolor: 200
+  restyle: 200
+  rename: 50
+  whistle: 100
+  treat: 25
+  buyback: 500
+  sugar: 150
+  npc-buy-percent: 40
+limits:
+  horses-per-player: 3
+  testride-seconds: 45
+  testride-radius: 40
+  preview-seconds: 20
+trust:
+  treat: 5
+  treat-cooldown-minutes: 60
+  ride-blocks-per-point: 300
+  near-seconds-per-point: 120
+theft:
+  cooldown-seconds: 120
+  loyal-blocks-theft: false  # true = koń z 100% zaufania jest nie do ukradzenia
+  buck-every-blocks: 8       # zrzucanie złodzieja przy 100% zaufania
+  stolen-hours: 24           # po tym czasie niesprzedany koń wraca do właściciela
+  fence-percent: 65
+  weak-minutes: 10
+  max-level: 20
+integrations:
+  outlaw_sheriff:
+    enabled: true
+    attempt-stars: 1
+    success-stars: 2
+    sell-stars: 1
+    commands:   # puste = tylko eventy Bukkit
+      - "szeryf saint_denver stars %player% add %amount%"
+  npc-model-command: ""    # np. komenda ModelEngine: "meg apply %uuid% %model%" (zależnie od pluginu)
+wanted:
+  minutes-per-star: 3      # 5 gwiazdek znika po 15 minutach
+  money-per-star: 500      # nagroda za aresztowanie
+messages:
+  parking-hologram: "&6&lPARKING DLA KONI\n&eF &7- schowaj konia\n&eShift+F &7- wyciągnij konia"
+  parking-hint: "&eF &7schowaj konia   &eShift+F &7wyciągnij"
+  occupied: "&cKtoś siedzi na tym koniu."
+  bags-busy: "&cKtoś już przegląda juki."
+  bags-full: "&cNajpierw opróżnij juki."
+  market-added: "&aKoń wystawiony za %amount%$."
+  market-removed: "&7Koń zdjęty z targu."
+  price-prompt: "&eNapisz cenę na czacie (sama liczba)."
+  horse-sold: "&aSprzedałeś konia za %amount%$."
+  horse-died: "&cTwój koń %name% zginął. Możesz go odzyskać u stajennego."
+  theft-wait: "&cMusisz chwilę odczekać."
+  level-up: "&6Kradzież koni: poziom %level%!"
+  suspect-near: "&eKtoś w pobliżu wygląda podejrzanie. Shift+PPM, aby sprawdzić."
+  stars-check: "&e%player% &7- poszukiwanie: &6%stars%"
+  arrest-reward: "&aNagroda %amount%$ za aresztowanie %player%."
+  prefix: "&8[&6Stajnia&8] "
+  no-money: "&cNie stać Cię."
+  bought: "&aKupiłeś konia %name%!"
+  limit: "&cMasz już maksymalną liczbę koni."
+  whistled: "&aTwój koń przybiegł."
+  no-space: "&cTu nie ma miejsca dla konia. Wyjdź na otwarty teren."
+  stolen-owner: "&cTwój koń %name% został skradziony!"
+  no-horse: "&cNie masz konia do przywołania."
+  stored: "&aOdstawiłeś konia do stajni."
+  too-far: "&cPrzyprowadź konia do stajni."
+  name-prompt: "&eNapisz imię konia na czacie (lub 'anuluj')."
+  named: "&aKoń nazywa się teraz %name%."
+  treat-ok: "&aKoń zjadł smaczek. Zaufanie: %trust%%"
+  treat-wait: "&7Koń nie jest głodny."
+  not-yours: "&cTo nie Twój koń."
+  theft-level: "&cZa niski poziom kradzieży (%need%)."
+  theft-start: "&eKucnij, gdy wskaźnik jest na zielonym polu!"
+  theft-fail: "&cKoń się spłoszył!"
+  theft-ok: "&aUkradłeś konia! Sprzedaj go u pasera."
+  theft-loyal: "&cTen koń nie odejdzie od właściciela."
+  bucked: "&cKoń zrzucił Cię z siodła!"
+  alert: "&c[Meldunek] Próba kradzieży konia (%breed%) - %who%, okolice X %x% Z %z% (%dir%)"
+  fence-none: "&7Przyprowadź tu skradzionego konia."
+  fence-sold: "&aSprzedałeś konia za %amount%$."
+  recovered: "&aOdzyskałeś konia %name%."
+  testride-end: "&7Koniec jazdy próbnej."
